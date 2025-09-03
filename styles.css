@@ -1,0 +1,98 @@
+body {
+    background-color: #FEE7F3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden; /* Evita que el texto de la carta genere scroll */
+}
+
+#container {
+    text-align: center;
+    position: relative;
+}
+
+#heart-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+#heart-image {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#code-input {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 10px;
+}
+
+.code-box {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    text-align: center;
+    border: none;
+    border-radius: 5px;
+    background-color: white;
+    color: black;
+    -webkit-appearance: textfield; /* Para ocultar flechas en Chrome/Safari */
+    -moz-appearance: textfield; /* Para ocultar flechas en Firefox */
+}
+
+/* Ocultar flechas para navegadores que lo soportan */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#unlock-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    background-color: #F8BBD0; /* Rosa similar al candado */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+#unlock-btn:hover {
+    transform: translateX(-50%) scale(1.05);
+}
+
+#message-container {
+    width: 80vw;
+    max-width: 600px;
+    text-align: left;
+    white-space: pre-wrap; /* Para preservar saltos de línea y espacios */
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #444;
+}
+
+#typed-text {
+    border-right: 2px solid #555; /* Simula el cursor de la máquina de escribir */
+    animation: blink-caret .75s step-end infinite;
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #555; }
+}
